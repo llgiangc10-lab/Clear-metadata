@@ -1,0 +1,273 @@
+/* Bong bóng nổi */
+#stic-bubble {
+    position: fixed;
+    z-index: 9998;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--SmartThemeBlurTintColor, rgba(30, 30, 40, 0.88));
+    border: 2px solid var(--SmartThemeBorderColor, rgba(255, 255, 255, 0.25));
+    color: var(--SmartThemeBodyColor, #fff);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+    overflow: hidden;
+    font-size: 22px;
+    transition: transform 0.15s ease, opacity 0.2s ease;
+    background-size: cover;
+    background-position: center;
+}
+
+#stic-bubble:active {
+    cursor: grabbing;
+    transform: scale(0.94);
+}
+
+#stic-bubble img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+}
+
+/* Nền tối Modal */
+#stic-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    box-sizing: border-box;
+}
+
+#stic-overlay.stic-open {
+    display: flex;
+}
+
+/* Khung Modal chính */
+#stic-modal {
+    width: 100%;
+    max-width: 460px;
+    max-height: 90dvh;
+    overflow-y: auto;
+    background: var(--SmartThemeBlurTintColor, #1e1e26);
+    color: var(--SmartThemeBodyColor, #f1f1f1);
+    border: 1px solid var(--SmartThemeBorderColor, rgba(255, 255, 255, 0.18));
+    border-radius: 14px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    padding: 16px;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+.stic-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--SmartThemeBorderColor, rgba(255, 255, 255, 0.12));
+}
+
+.stic-title {
+    font-weight: 700;
+    font-size: 15px;
+    margin: 0;
+}
+
+.stic-close {
+    background: transparent;
+    border: none;
+    color: inherit;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 2px 8px;
+    border-radius: 6px;
+    opacity: 0.8;
+}
+
+.stic-close:hover {
+    opacity: 1;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Tabs */
+.stic-tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.stic-tab-btn {
+    flex: 1;
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid var(--SmartThemeBorderColor, rgba(255, 255, 255, 0.15));
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0.7;
+}
+
+.stic-tab-btn.active {
+    background: rgba(255, 255, 255, 0.14);
+    opacity: 1;
+}
+
+.stic-tab-panel {
+    display: none;
+}
+
+.stic-tab-panel.active {
+    display: block;
+}
+
+/* Khu vực nhận ảnh & dán ảnh trên điện thoại */
+.stic-dropzone {
+    border: 2px dashed var(--SmartThemeBorderColor, rgba(255, 255, 255, 0.25));
+    border-radius: 10px;
+    padding: 14px;
+    text-align: center;
+    margin-bottom: 10px;
+    background: rgba(0, 0, 0, 0.15);
+}
+
+.stic-mobile-paste {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px;
+    margin-top: 8px;
+    box-sizing: border-box;
+    border-radius: 8px;
+    border: 1px solid var(--SmartThemeBorderColor, rgba(255, 255, 255, 0.25));
+    background: rgba(255, 255, 255, 0.06);
+    color: inherit;
+    font-size: 13px;
+    outline: none;
+    text-align: center;
+    word-break: break-word;
+}
+
+.stic-mobile-paste:empty::before {
+    content: attr(data-placeholder);
+    opacity: 0.65;
+    pointer-events: none;
+}
+
+.stic-btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.stic-btn {
+    flex: 1;
+    min-width: 110px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--SmartThemeBorderColor, rgba(255, 255, 255, 0.2));
+    background: rgba(255, 255, 255, 0.1);
+    color: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+}
+
+.stic-btn:hover {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.stic-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.stic-btn-primary {
+    background: #4f7cff;
+    border-color: #4f7cff;
+    color: #fff;
+}
+
+.stic-btn-primary:hover {
+    background: #3d69eb;
+}
+
+/* Xem trước ảnh & thông số */
+.stic-preview-box {
+    display: none;
+    margin-top: 12px;
+    text-align: center;
+}
+
+.stic-preview-box.has-image {
+    display: block;
+}
+
+.stic-preview-img {
+    max-width: 100%;
+    max-height: 240px;
+    border-radius: 8px;
+    border: 1px solid var(--SmartThemeBorderColor, rgba(255, 255, 255, 0.15));
+    object-fit: contain;
+    background: #111;
+}
+
+.stic-meta-info {
+    font-size: 12px;
+    opacity: 0.85;
+    margin: 8px 0;
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: rgba(0, 0, 0, 0.22);
+    text-align: left;
+    line-height: 1.5;
+}
+
+/* Form tùy chỉnh */
+.stic-field {
+    margin-bottom: 10px;
+    text-align: left;
+}
+
+.stic-field label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-bottom: 4px;
+    opacity: 0.9;
+}
+
+.stic-input {
+    width: 100%;
+    padding: 8px 10px;
+    box-sizing: border-box;
+    border-radius: 8px;
+    border: 1px solid var(--SmartThemeBorderColor, rgba(255, 255, 255, 0.2));
+    background: rgba(0, 0, 0, 0.25);
+    color: inherit;
+    font-size: 13px;
+}
+
+.stic-status {
+    margin-top: 10px;
+    font-size: 12px;
+    text-align: center;
+    min-height: 18px;
+    color: #7ee787;
+}
+
+.stic-status.error {
+    color: #ff7b72;
+}
