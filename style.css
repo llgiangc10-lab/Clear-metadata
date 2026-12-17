@@ -2,13 +2,13 @@
 #stic-bubble {
     position: fixed;
     z-index: 9998;
-    width: 52px;
-    height: 52px;
+    width: 50px;
+    height: 50px;
     border-radius: 50%;
-    background: var(--SmartThemeBlurTintColor, rgba(30, 30, 40, 0.88));
-    border: 2px solid var(--SmartThemeBorderColor, rgba(255, 255, 255, 0.25));
-    color: var(--SmartThemeBodyColor, #fff);
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    background: var(--SmartThemeBlurTintColor, rgba(24, 24, 30, 0.9));
+    border: 1.5px solid var(--SmartThemeBorderColor, rgba(255, 255, 255, 0.22));
+    color: var(--SmartThemeBodyColor, #f1f1f1);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -16,10 +16,8 @@
     user-select: none;
     touch-action: none;
     overflow: hidden;
-    font-size: 22px;
+    font-size: 19px;
     transition: transform 0.15s ease, opacity 0.2s ease;
-    background-size: cover;
-    background-position: center;
 }
 
 #stic-bubble:active {
@@ -58,9 +56,9 @@
     max-width: 460px;
     max-height: 90dvh;
     overflow-y: auto;
-    background: var(--SmartThemeBlurTintColor, #1e1e26);
+    background: var(--SmartThemeBlurTintColor, #1a1a22);
     color: var(--SmartThemeBodyColor, #f1f1f1);
-    border: 1px solid var(--SmartThemeBorderColor, rgba(255, 255, 255, 0.18));
+    border: 1px solid var(--SmartThemeBorderColor, rgba(255, 255, 255, 0.16));
     border-radius: 14px;
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
     padding: 16px;
@@ -73,25 +71,33 @@
     align-items: center;
     justify-content: space-between;
     margin-bottom: 12px;
-    padding-bottom: 8px;
+    padding-bottom: 10px;
     border-bottom: 1px solid var(--SmartThemeBorderColor, rgba(255, 255, 255, 0.12));
 }
 
 .stic-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     font-weight: 700;
-    font-size: 15px;
+    font-size: 14px;
     margin: 0;
+    letter-spacing: 0.2px;
 }
 
 .stic-close {
     background: transparent;
     border: none;
     color: inherit;
-    font-size: 20px;
+    font-size: 16px;
     cursor: pointer;
-    padding: 2px 8px;
+    width: 30px;
+    height: 30px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     border-radius: 6px;
-    opacity: 0.8;
+    opacity: 0.75;
 }
 
 .stic-close:hover {
@@ -108,19 +114,24 @@
 
 .stic-tab-btn {
     flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
     padding: 8px;
     border-radius: 8px;
-    border: 1px solid var(--SmartThemeBorderColor, rgba(255, 255, 255, 0.15));
+    border: 1px solid var(--SmartThemeBorderColor, rgba(255, 255, 255, 0.14));
     background: transparent;
     color: inherit;
     cursor: pointer;
     font-size: 13px;
     font-weight: 600;
-    opacity: 0.7;
+    opacity: 0.65;
+    transition: opacity 0.15s ease, background 0.15s ease;
 }
 
 .stic-tab-btn.active {
-    background: rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.12);
     opacity: 1;
 }
 
@@ -134,25 +145,25 @@
 
 /* Khu vực nhận ảnh & dán ảnh trên điện thoại */
 .stic-dropzone {
-    border: 2px dashed var(--SmartThemeBorderColor, rgba(255, 255, 255, 0.25));
+    border: 1.5px dashed var(--SmartThemeBorderColor, rgba(255, 255, 255, 0.24));
     border-radius: 10px;
     padding: 14px;
     text-align: center;
-    margin-bottom: 10px;
-    background: rgba(0, 0, 0, 0.15);
+    margin-bottom: 12px;
+    background: rgba(0, 0, 0, 0.14);
 }
 
 .stic-mobile-paste {
     width: 100%;
-    min-height: 44px;
+    min-height: 42px;
     padding: 10px;
     margin-top: 8px;
     box-sizing: border-box;
     border-radius: 8px;
-    border: 1px solid var(--SmartThemeBorderColor, rgba(255, 255, 255, 0.25));
-    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--SmartThemeBorderColor, rgba(255, 255, 255, 0.2));
+    background: rgba(255, 255, 255, 0.05);
     color: inherit;
-    font-size: 13px;
+    font-size: 12.5px;
     outline: none;
     text-align: center;
     word-break: break-word;
@@ -160,7 +171,7 @@
 
 .stic-mobile-paste:empty::before {
     content: attr(data-placeholder);
-    opacity: 0.65;
+    opacity: 0.6;
     pointer-events: none;
 }
 
@@ -173,35 +184,35 @@
 
 .stic-btn {
     flex: 1;
-    min-width: 110px;
+    min-width: 105px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
     padding: 9px 12px;
     border-radius: 8px;
-    border: 1px solid var(--SmartThemeBorderColor, rgba(255, 255, 255, 0.2));
-    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--SmartThemeBorderColor, rgba(255, 255, 255, 0.18));
+    background: rgba(255, 255, 255, 0.08);
     color: inherit;
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
-    text-align: center;
+    transition: background 0.15s ease;
 }
 
 .stic-btn:hover {
-    background: rgba(255, 255, 255, 0.18);
-}
-
-.stic-btn:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
+    background: rgba(255, 255, 255, 0.16);
 }
 
 .stic-btn-primary {
-    background: #4f7cff;
-    border-color: #4f7cff;
-    color: #fff;
+    background: var(--SmartThemeBodyColor, #f1f1f1);
+    border-color: var(--SmartThemeBodyColor, #f1f1f1);
+    color: #141418;
 }
 
 .stic-btn-primary:hover {
-    background: #3d69eb;
+    opacity: 0.9;
+    background: var(--SmartThemeBodyColor, #f1f1f1);
 }
 
 /* Xem trước ảnh & thông số */
@@ -228,11 +239,11 @@
     font-size: 12px;
     opacity: 0.85;
     margin: 8px 0;
-    padding: 6px 10px;
-    border-radius: 6px;
+    padding: 8px 10px;
+    border-radius: 8px;
     background: rgba(0, 0, 0, 0.22);
     text-align: left;
-    line-height: 1.5;
+    line-height: 1.55;
 }
 
 /* Form tùy chỉnh */
@@ -246,7 +257,7 @@
     justify-content: space-between;
     font-size: 12px;
     margin-bottom: 4px;
-    opacity: 0.9;
+    opacity: 0.88;
 }
 
 .stic-input {
@@ -254,10 +265,43 @@
     padding: 8px 10px;
     box-sizing: border-box;
     border-radius: 8px;
-    border: 1px solid var(--SmartThemeBorderColor, rgba(255, 255, 255, 0.2));
-    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid var(--SmartThemeBorderColor, rgba(255, 255, 255, 0.18));
+    background: rgba(0, 0, 0, 0.24);
     color: inherit;
     font-size: 13px;
+}
+
+.stic-color-row {
+    display: flex;
+    gap: 10px;
+}
+
+.stic-color-row .stic-field {
+    flex: 1;
+}
+
+.stic-preset-icons {
+    display: flex;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.stic-preset-btn {
+    flex: 1;
+    height: 34px;
+    border-radius: 7px;
+    border: 1px solid var(--SmartThemeBorderColor, rgba(255, 255, 255, 0.16));
+    background: rgba(255, 255, 255, 0.06);
+    color: inherit;
+    cursor: pointer;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.stic-preset-btn:hover {
+    background: rgba(255, 255, 255, 0.16);
 }
 
 .stic-status {
@@ -265,9 +309,13 @@
     font-size: 12px;
     text-align: center;
     min-height: 18px;
-    color: #7ee787;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    opacity: 0.9;
 }
 
 .stic-status.error {
-    color: #ff7b72;
+    color: #ff8a80;
 }
